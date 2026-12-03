@@ -2478,12 +2478,11 @@ export default function Inbox() {
                       className="inbox-mobile-back-btn"
                       title="Back to conversations"
                       aria-label="Back to conversation list"
-                      style={{ display: "none" }}
                     >
                       <Icon.ChevronLeft />
                     </button>
                   )}
-                  <Avatar name={activeConv.full_name} size={48} online={onlineUserIds.includes(String(activeConv.id))} photoUrl={activeConv.photo ? resolveUrl(activeConv.photo) : null} />
+                  <Avatar name={activeConv.full_name} size={isMobile ? 40 : 48} online={onlineUserIds.includes(String(activeConv.id))} photoUrl={activeConv.photo ? resolveUrl(activeConv.photo) : null} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600, fontSize: 16, color: "#181445" }}>{activeConv.full_name}</div>
                     <div style={{ fontSize: 11.5, color: "#494454", marginTop: 2, display: "flex", alignItems: "center", gap: 5 }}>
