@@ -2004,7 +2004,7 @@ export default function Inbox() {
   const mobileClass = isMobile ? (showMobileChat ? 'inbox-mobile-show-chat' : 'inbox-mobile-show-list') : '';
   
   return (
-    <div className={`path-inbox-app ${mobileClass}`} style={{ display: "flex", height: "calc(100vh - 60px)", overflow: "hidden", fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#111", background: "#f4f4f8" }}>
+    <div className={`path-inbox-app ${mobileClass}`} style={{ display: "flex", height: isMobile ? "100vh" : "calc(100vh - 60px)", overflow: "hidden", fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#111", background: "#f4f4f8" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 
@@ -2441,7 +2441,7 @@ export default function Inbox() {
           </div>
 
           {/* ── Right: chat window ── */}
-          <div className="inbox-chat-area" style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <div className="inbox-chat-area" style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0, ...(isMobile && { height: "100%", maxHeight: "100%" }) }}>
 
             {/* No active conversation */}
             {!activeConv && !activeDoc && !activeGroup && (
