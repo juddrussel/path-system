@@ -4,6 +4,7 @@ import { socket, connectSocket } from "./socket";
 import { resolveFileUrl, createAuthenticatedBlobUrl } from "../utils/r2ProxyHelper";
 import ConfirmationModal from "../components/ConfirmationModal";
 import AlertModal from "../components/AlertModal";
+import "./Inbox.mobile.css";
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -272,6 +273,11 @@ SLA: () => (
   ChevronUp: () => (
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" width="12" height="12">
       <path d="M3.5 10L8 5.5 12.5 10" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  ChevronLeft: () => (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
+      <path d="M10 3L5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   Media: () => (
@@ -826,6 +832,10 @@ export default function Inbox() {
 
   // ── Chat settings / profile drawer ──
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
+  
+  // ── Mobile state ──
+  const [isMobile, setIsMobile] = useState(false);
+  const [showMobileChat, setShowMobileChat] = useState(false); // true = show chat, false = show list
   const [messageSearchOpen, setMessageSearchOpen] = useState(false);
   const [messageSearchQuery, setMessageSearchQuery] = useState("");
   const [convPrefs, setConvPrefs] = useState({}); // { [userId]: { pinned, muted, notifications, muteDuration, theme } }
@@ -1084,6 +1094,30 @@ export default function Inbox() {
   }, [messages, docComments, otherTyping]);
 
   useEffect(() => { fetchConversations(); fetchAllUsers(); fetchUnreadCount(); fetchGroups(); }, []);
+
+  // ── Mobile detection ──
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // ── Handle conversation selection on mobile ──
+  useEffect(() => {
+    if (isMobile && activeConv) {
+      setShowMobileChat(true);
+    }
+  }, [activeConv, isMobile]);
+
+  // ── Handle group selection on mobile ──
+  useEffect(() => {
+    if (isMobile && activeGroup) {
+      setShowMobileChat(true);
+    }
+  }, [activeGroup, isMobile]);
 
   // ── Arriving from TopBar's bottom-right "new message" popup ───────────────
   // TopBar navigates here with { openConversationId } in nav state when the
@@ -1979,8 +2013,10 @@ export default function Inbox() {
   // ════════════════════════════════════════════════════════════════════════════
   // RENDER
   // ════════════════════════════════════════════════════════════════════════════
+  const mobileClass = isMobile ? (showMobileChat ? 'inbox-mobile-show-chat' : 'inbox-mobile-show-list') : '';
+  
   return (
-    <div className="path-inbox-app" style={{ display: "flex", height: "calc(100vh - 60px)", overflow: "hidden", fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#111", background: "#f4f4f8" }}>
+    <div className={`path-inbox-app ${mobileClass}`} style={{ display: "flex", height: "calc(100vh - 60px)", overflow: "hidden", fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#111", background: "#f4f4f8" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 
@@ -2026,7 +2062,7 @@ export default function Inbox() {
         <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
 
           {/* ── Left sidebar: conversation list ── */}
-          <div style={{ width: 320, borderRight: "0.5px solid #e5e7eb", display: "flex", flexDirection: "column", flexShrink: 0, position: "relative", background: "white" }}>
+          <div className="inbox-conv-list" style={{ width: 320, borderRight: "0.5px solid #e5e7eb", display: "flex", flexDirection: "column", flexShrink: 0, position: "relative", background: "white" }}>
 
             {/* Header */}
             <div style={{ padding: "16px 16px 12px", borderBottom: "0.5px solid #e5e7eb" }}>
@@ -2417,7 +2453,7 @@ export default function Inbox() {
           </div>
 
           {/* ── Right: chat window ── */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <div className="inbox-chat-area" style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
 
             {/* No active conversation */}
             {!activeConv && !activeDoc && !activeGroup && (
@@ -2434,7 +2470,19 @@ export default function Inbox() {
             {tab === "dm" && activeConv && (
               <>
                 {/* Chat header */}
-                <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 20px", borderBottom: "0.5px solid #e5e7eb", background: "white", boxShadow: "0 4px 12px rgba(107,56,212,0.04)", minHeight: 89, boxSizing: "border-box" }}>
+                <div className="inbox-chat-header" style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 20px", borderBottom: "0.5px solid #e5e7eb", background: "white", boxShadow: "0 4px 12px rgba(107,56,212,0.04)", minHeight: 89, boxSizing: "border-box" }}>
+                  {/* Mobile back button */}
+                  {isMobile && (
+                    <button
+                      onClick={() => setShowMobileChat(false)}
+                      className="inbox-mobile-back-btn"
+                      title="Back to conversations"
+                      aria-label="Back to conversation list"
+                      style={{ display: "none" }}
+                    >
+                      <Icon.ChevronLeft />
+                    </button>
+                  )}
                   <Avatar name={activeConv.full_name} size={48} online={onlineUserIds.includes(String(activeConv.id))} photoUrl={activeConv.photo ? resolveUrl(activeConv.photo) : null} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600, fontSize: 16, color: "#181445" }}>{activeConv.full_name}</div>

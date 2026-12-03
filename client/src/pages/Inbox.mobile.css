@@ -1,0 +1,471 @@
+/* Inbox Mobile Enhancements */
+
+@media (max-width: 768px) {
+  /* ── Core Layout Fixes ── */
+  .path-inbox-app {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ── Mobile Navigation: Show List OR Chat (not both) ── */
+  .inbox-mobile-show-list .inbox-conv-list {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+
+  .inbox-mobile-show-list .inbox-chat-area {
+    display: none !important;
+  }
+
+  .inbox-mobile-show-chat .inbox-conv-list {
+    display: none !important;
+  }
+
+  .inbox-mobile-show-chat .inbox-chat-area {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+
+  /* ── Conversation List Mobile ── */
+  .inbox-conv-list {
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-right: none !important;
+    overflow-x: hidden !important;
+  }
+
+  .inbox-conv-header {
+    padding: 12px 16px !important;
+    min-height: 56px !important;
+  }
+
+  .inbox-conv-header h2 {
+    font-size: 18px !important;
+  }
+
+  .inbox-conv-search {
+    padding: 8px 16px !important;
+  }
+
+  .inbox-conv-search input {
+    font-size: 14px !important;
+    padding: 10px 12px 10px 36px !important;
+  }
+
+  .inbox-conv-items {
+    padding: 0 !important;
+  }
+
+  .inbox-conv-item {
+    padding: 12px 16px !important;
+    min-height: 72px !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .inbox-conv-item:hover {
+    background: rgba(124, 58, 237, 0.08) !important;
+  }
+
+  .inbox-conv-item.active {
+    background: rgba(124, 58, 237, 0.12) !important;
+    border-left: 4px solid #7c3aed !important;
+    padding-left: 12px !important;
+  }
+
+  /* ── Chat Area Mobile ── */
+  .inbox-chat-area {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  /* ── Chat Header with Back Button ── */
+  .inbox-chat-header {
+    padding: 10px 16px !important;
+    min-height: 56px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .inbox-mobile-back-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    color: #7c3aed;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.15s ease;
+  }
+
+  .inbox-mobile-back-btn:hover {
+    background: rgba(124, 58, 237, 0.08);
+    border-color: #7c3aed;
+  }
+
+  .inbox-mobile-back-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Hide profile drawer button on mobile (use hamburger menu instead) */
+  .inbox-chat-header button[aria-label*="profile" i],
+  .inbox-chat-header button[aria-label*="drawer" i] {
+    display: none !important;
+  }
+
+  /* ── Messages Area ── */
+  .inbox-messages {
+    flex: 1 !important;
+    min-height: 0 !important;
+    padding: 16px 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Message bubbles */
+  .inbox-message {
+    max-width: 85% !important;
+    margin-bottom: 12px !important;
+  }
+
+  .inbox-message-content {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 10px 14px !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .inbox-message-time {
+    font-size: 11px !important;
+    margin-top: 4px !important;
+  }
+
+  /* Message actions (3 dots menu) */
+  .inbox-message-actions {
+    display: none !important;
+  }
+
+  .inbox-message:active .inbox-message-actions {
+    display: flex !important;
+  }
+
+  /* ── Input Area ── */
+  .inbox-input-area {
+    padding: 12px 16px !important;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    flex-shrink: 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .inbox-input-wrapper {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: flex-end !important;
+  }
+
+  .inbox-input-field {
+    flex: 1 !important;
+    min-height: 44px !important;
+    max-height: 120px !important;
+    font-size: 15px !important;
+    padding: 11px 14px !important;
+    border-radius: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .inbox-send-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .inbox-attach-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 10px !important;
+  }
+
+  /* ── File Upload Mobile ── */
+  .inbox-file-preview {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .inbox-file-preview-item {
+    min-width: 120px !important;
+    max-width: 150px !important;
+  }
+
+  .inbox-file-preview img {
+    max-width: 100% !important;
+    max-height: 120px !important;
+    border-radius: 8px !important;
+  }
+
+  /* ── Profile Drawer Mobile (Hide) ── */
+  .inbox-profile-drawer {
+    display: none !important;
+  }
+
+  /* ── Modals & Overlays ── */
+  .inbox-modal {
+    width: calc(100vw - 32px) !important;
+    max-width: 400px !important;
+    margin: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .inbox-modal-header {
+    padding: 16px !important;
+  }
+
+  .inbox-modal-content {
+    padding: 16px !important;
+    max-height: 60vh !important;
+  }
+
+  /* ── Date Separators ── */
+  .inbox-date-separator {
+    font-size: 11px !important;
+    padding: 8px 12px !important;
+    margin: 16px auto !important;
+  }
+
+  /* ── Reply Preview (when replying to a message) ── */
+  .inbox-reply-preview {
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+  }
+
+  /* ── Pinned Message Banner ── */
+  .inbox-pinned-banner {
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+  }
+
+  /* ── Emoji Picker Button ── */
+  .inbox-emoji-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  /* ── Voice/Video Call Buttons (Optional - can hide on mobile) ── */
+  .inbox-call-btn {
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  /* ── Settings Menu (Dots Menu) ── */
+  .inbox-settings-menu {
+    right: 8px !important;
+    top: 56px !important;
+    width: calc(100vw - 32px) !important;
+    max-width: 280px !important;
+  }
+
+  /* ── Typing Indicator ── */
+  .inbox-typing {
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+  }
+
+  /* ── New Conversation Button ── */
+  .inbox-new-conv-btn {
+    bottom: 24px !important;
+    right: 24px !important;
+    width: 56px !important;
+    height: 56px !important;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4) !important;
+  }
+
+  /* ── Search Results ── */
+  .inbox-search-results {
+    max-height: 50vh !important;
+  }
+
+  .inbox-search-result-item {
+    padding: 12px 16px !important;
+  }
+
+  /* ── Avatar Sizes Mobile ── */
+  .inbox-avatar-large {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .inbox-avatar-medium {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .inbox-avatar-small {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* ── Timestamps ── */
+  .inbox-timestamp {
+    font-size: 11px !important;
+  }
+
+  /* ── Unread Badge ── */
+  .inbox-unread-badge {
+    min-width: 20px !important;
+    height: 20px !important;
+    font-size: 11px !important;
+    padding: 0 6px !important;
+  }
+
+  /* ── Message Status Icons (Read Receipts) ── */
+  .inbox-message-status {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  /* ── Attachment Grid ── */
+  .inbox-attachment-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* ── File Download Button ── */
+  .inbox-file-download {
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  /* ── Message Edit Mode ── */
+  .inbox-edit-mode .inbox-input-field {
+    border: 2px solid #7c3aed !important;
+  }
+
+  /* ── Loading States ── */
+  .inbox-loading {
+    padding: 32px 16px !important;
+    text-align: center !important;
+  }
+
+  .inbox-loading-spinner {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* ── Empty States ── */
+  .inbox-empty-state {
+    padding: 48px 24px !important;
+  }
+
+  .inbox-empty-state h3 {
+    font-size: 18px !important;
+  }
+
+  .inbox-empty-state p {
+    font-size: 14px !important;
+  }
+
+  /* ── Safe Area Insets (for iPhone notch, etc.) ── */
+  .inbox-conv-list,
+  .inbox-chat-area {
+    padding-top: env(safe-area-inset-top) !important;
+  }
+
+  .inbox-input-area {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* ── Landscape Mode Adjustments ── */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .inbox-messages {
+      padding: 8px !important;
+    }
+
+    .inbox-input-area {
+      padding: 8px 16px !important;
+    }
+
+    .inbox-chat-header {
+      min-height: 48px !important;
+      padding: 8px 16px !important;
+    }
+  }
+
+  /* ── Touch Interactions ── */
+  .inbox-conv-item,
+  .inbox-message,
+  .inbox-send-btn,
+  .inbox-attach-btn {
+    -webkit-tap-highlight-color: rgba(124, 58, 237, 0.1);
+  }
+
+  /* ── Accessibility: Larger Touch Targets ── */
+  button,
+  a,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* ── Smooth Scrolling ── */
+  .inbox-messages,
+  .inbox-conv-items {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* ── Prevent Text Selection on Double Tap ── */
+  .inbox-conv-item,
+  .inbox-message-actions button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Allow text selection in message content */
+  .inbox-message-content {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* ── Extra Small Devices (phones < 375px) ── */
+@media (max-width: 374px) {
+  .inbox-conv-header h2 {
+    font-size: 16px !important;
+  }
+
+  .inbox-message {
+    max-width: 90% !important;
+  }
+
+  .inbox-input-field {
+    font-size: 14px !important;
+    padding: 10px 12px !important;
+  }
+
+  .inbox-send-btn,
+  .inbox-mobile-back-btn {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+}
