@@ -2041,6 +2041,19 @@ export default function Inbox() {
           0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
           40%            { transform: scale(1);   opacity: 1;   }
         }
+        
+        /* Mobile layout override */
+        @media (max-width: 768px) {
+          .inbox-messages {
+            height: calc(100vh - 220px) !important;
+            max-height: calc(100vh - 220px) !important;
+            min-height: 200px !important;
+          }
+          .inbox-input-area {
+            flex-shrink: 0 !important;
+            position: relative !important;
+          }
+        }
       `}</style>
 
       {/* ── Main content area ── */}
@@ -2544,7 +2557,7 @@ export default function Inbox() {
                 )}
 
                 {/* Messages */}
-                <div className="inbox-messages" style={{ flex: 1, overflowY: "auto", padding: "20px 24px", display: "flex", flexDirection: "column", gap: 4, background: "#fcf8ff", ...(isMobile && { maxHeight: "calc(100vh - 180px)" }) }}>
+                <div className="inbox-messages" style={{ flex: 1, overflowY: "auto", padding: "20px 24px", display: "flex", flexDirection: "column", gap: 4, background: "#fcf8ff", ...(isMobile && { height: "calc(100vh - 220px)", maxHeight: "calc(100vh - 220px)", minHeight: "200px" }) }}>
                   {messages.length > 0 && (
                     <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
                       <span style={{ fontSize: 11, fontWeight: 500, color: "#494454", background: "#f6f2ff", padding: "4px 16px", borderRadius: 20, border: "1px solid rgba(203,195,215,0.4)", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
