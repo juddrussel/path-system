@@ -2544,7 +2544,7 @@ export default function Inbox() {
                 )}
 
                 {/* Messages */}
-                <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px", display: "flex", flexDirection: "column", gap: 4, background: "#fcf8ff" }}>
+                <div className="inbox-messages" style={{ flex: 1, overflowY: "auto", padding: "20px 24px", display: "flex", flexDirection: "column", gap: 4, background: "#fcf8ff" }}>
                   {messages.length > 0 && (
                     <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
                       <span style={{ fontSize: 11, fontWeight: 500, color: "#494454", background: "#f6f2ff", padding: "4px 16px", borderRadius: 20, border: "1px solid rgba(203,195,215,0.4)", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
@@ -2816,8 +2816,8 @@ export default function Inbox() {
                 )}
 
                 {/* Input */}
-                <div style={{ padding: "16px 24px", borderTop: "0.5px solid #e5e7eb", background: "white" }}>
-                  <div style={{ display: "flex", alignItems: "flex-end", gap: 8, background: "#f6f2ff", border: "1px solid rgba(123,116,134,0.15)", borderRadius: 20, padding: 6 }}>
+                <div className="inbox-input-area" style={{ padding: "16px 24px", borderTop: "0.5px solid #e5e7eb", background: "white" }}>
+                  <div className="inbox-input-wrapper" style={{ display: "flex", alignItems: "flex-end", gap: 8, background: "#f6f2ff", border: "1px solid rgba(123,116,134,0.15)", borderRadius: 20, padding: 6 }}>
                     <input type="file" ref={dmFileRef} style={{ display: "none" }} accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/png,image/jpeg" onChange={e => setDmFile(e.target.files[0])} />
                     <button onClick={() => dmFileRef.current.click()} title="Attach file" style={{ width: 38, height: 38, borderRadius: "50%", border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#7b7486", flexShrink: 0 }}
                       onMouseEnter={e => { e.currentTarget.style.color = "#6b38d4"; e.currentTarget.style.background = "#e3dfff"; }}
