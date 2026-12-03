@@ -488,30 +488,6 @@ function ProfileDrawer({ open, onClose, faculty, prefs, onPrefsChange, isAdmin, 
               onClick={() => onAction("pinned_messages")}
             />
           </DrawerAccordion>
-
-          <DrawerAccordion title="Media & files" defaultOpen>
-            <DrawerListItem icon={<Icon.Media />} label="Media" sublabel={`${mediaCount} item${mediaCount === 1 ? "" : "s"}`} />
-            <DrawerListItem icon={<Icon.FileDoc />} label="Files" sublabel={`${fileCount} item${fileCount === 1 ? "" : "s"}`} />
-          </DrawerAccordion>
-
-          <DrawerAccordion title="Privacy & support" defaultOpen>
-            <DrawerListItem
-              icon={<Icon.BellOff />}
-              label="Mute notifications"
-              active={prefs.muted}
-              onClick={() => onAction("mute")}
-            />
-            <DrawerListItem icon={<Icon.MarkUnread />} label="Mark as unread" onClick={() => onAction("mark_unread")} />
-            <DrawerListItem icon={<Icon.Trash />} label="Clear chat history" danger onClick={() => onAction("clear_chat")} />
-          </DrawerAccordion>
-
-          {isAdmin && (
-            <DrawerAccordion title="Administrative" defaultOpen>
-              <DrawerListItem icon={<Icon.Activity />} label="View activity log" onClick={() => onAction("activity_log")} />
-              <DrawerListItem icon={<Icon.Lock />} label="Disable chat access" danger onClick={() => onAction("disable_chat")} />
-              <DrawerListItem icon={<Icon.Archive />} label="Archive conversation" onClick={() => onAction("archive")} />
-            </DrawerAccordion>
-          )}
         </div>
       </div>
     </>
