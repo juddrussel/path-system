@@ -395,29 +395,41 @@ function Avatar({ name, size = 36, online, photoUrl }) {
 // ── Profile & Settings Drawer ─────────────────────────────────────────────────
 function ProfileDrawer({ open, onClose, faculty, prefs, onPrefsChange, isAdmin, mediaCount, fileCount, pinnedCount = 0, onAction }) {
   const PANEL_WIDTH = 300;
+  
+  if (!open) return null; // Don't render at all when closed
+  
   return (
-    // Outer flex item — width animates 0 → PANEL_WIDTH so it pushes the layout
-    // instead of covering it. `overflow: hidden` clips the fixed-width inner
-    // panel while it's collapsed/collapsing.
-    <div
-      aria-hidden={!open}
-      style={{
-        width: open ? PANEL_WIDTH : 0,
-        flexShrink: 0,
-        height: "100%",
-        overflow: "hidden",
-        background: "#1e1b2e",
-        borderLeft: open ? "0.5px solid rgba(255,255,255,0.08)" : "none",
-        transition: "width 0.22s ease-out",
-      }}
-    >
-      {/* Fixed-width inner panel — keeps content from reflowing/squishing while the outer width animates */}
+    <>
+      {/* Backdrop overlay */}
+      <div
+        onClick={onClose}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: "rgba(0, 0, 0, 0.5)",
+          zIndex: 999,
+        }}
+      />
+      
+      {/* Profile drawer panel */}
       <div
         role="region"
         aria-label="Profile and chat settings"
         style={{
-          width: PANEL_WIDTH, height: "100%",
-          display: "flex", flexDirection: "column", overflow: "hidden",
+          position: "fixed",
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: PANEL_WIDTH,
+          background: "#1e1b2e",
+          borderLeft: "0.5px solid rgba(255,255,255,0.08)",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+          zIndex: 1000,
         }}
       >
         {/* Close button */}
@@ -502,7 +514,7 @@ function ProfileDrawer({ open, onClose, faculty, prefs, onPrefsChange, isAdmin, 
           )}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
